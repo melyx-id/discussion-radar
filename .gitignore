@@ -1,0 +1,6 @@
+.env
+node_modules/
+logs/
+*.log
+recluster.js
+.DS_Store

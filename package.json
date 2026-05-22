@@ -1,0 +1,35 @@
+{
+  "name": "discussion-radar",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "pg": "^8.11.5",
+    "bullmq": "^5.12.12",
+    "openai": "^4.52.7",
+    "node-fetch": "^2.7.0",
+    "express-rate-limit": "^7.3.1",
+    "uuid": "^10.0.0"
+  },
+  "description": "AI-powered discussion tracker for Reddit, Hacker News, GitHub Issues, Forums and RSS",
+  "keywords": [
+    "reddit",
+    "hacker-news",
+    "discussion",
+    "clustering",
+    "ai",
+    "tracker",
+    "semantic-search"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/melyx-id/discussion-radar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/melyx-id/discussion-radar.git"
+  }
+}

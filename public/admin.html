@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Radar Admin — cp.mentor.work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d1117;--surface:#161b22;--surface2:#21262d;
+  --border:#30363d;--text:#e6edf3;--text2:#8b949e;--text3:#6e7681;
+  --blue:#58a6ff;--green:#3fb950;--red:#f85149;--yellow:#d29922;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+/* ── Login ── */
+.login-wrap{flex:1;display:flex;align-items:center;justify-content:center}
+.login-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:40px;width:360px}
+.login-box h1{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:6px}
+.login-box p{font-size:13px;color:var(--text3);margin-bottom:28px;font-family:'IBM Plex Sans',sans-serif}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;color:var(--text2);margin-bottom:6px;font-family:'IBM Plex Sans',sans-serif}
+.form-group input{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:6px;font-size:14px;font-family:'Inter',sans-serif;outline:none}
+.form-group input:focus{border-color:var(--blue)}
+.btn-full{width:100%;background:var(--blue);color:#000;padding:11px;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-full:hover{opacity:.85}
+/* ── App ── */
+.app{display:flex;flex-direction:column;height:100vh}
+.topbar{border-bottom:1px solid var(--border);height:52px;display:flex;align-items:center;padding:0 24px;gap:16px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.logo .dot{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.topbar-title{font-size:13px;color:var(--text3);font-family:'IBM Plex Sans',sans-serif}
+.topbar-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.content{display:flex;flex:1;overflow:hidden}
+/* ── Sidebar ── */
+.sidebar{width:220px;border-right:1px solid var(--border);padding:20px 0;overflow-y:auto;flex-shrink:0}
+.sidebar-section{padding:0 16px 20px}
+.sidebar-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--text3);font-family:'IBM Plex Sans',sans-serif;margin-bottom:10px;font-weight:500}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:6px;font-size:13px;color:var(--text2);cursor:pointer;font-family:'IBM Plex Sans',sans-serif;transition:all .15s}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--surface2);color:var(--blue)}
+.nav-item .icon{font-size:14px}
+/* ── Main ── */
+.main{flex:1;overflow-y:auto;padding:28px}
+.page-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:6px}
+.page-sub{font-size:13px;color:var(--text3);font-family:'IBM Plex Sans',sans-serif;margin-bottom:28px}
+/* Stats */
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:32px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px}
+.stat-val{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:var(--text);margin-bottom:4px}
+.stat-label{font-size:11px;color:var(--text3);font-family:'IBM Plex Sans',sans-serif}
+/* Table */
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:28px}
+.table-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+.table-head h3{font-size:14px;font-weight:600;font-family:'Space Grotesk',sans-serif}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:12px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);font-family:'IBM Plex Sans',sans-serif;font-weight:500;border-bottom:1px solid var(--border)}
+td{padding:12px 20px;font-size:13px;color:var(--text2);border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface2)}
+.badge{font-size:10px;padding:3px 8px;border-radius:4px;font-family:'IBM Plex Sans',sans-serif;font-weight:500}
+.badge-active{background:#1a2e1a;color:#3fb950}
+.badge-inactive{background:#2e1a1a;color:#f85149}
+.badge-pos{background:#1a2e1a;color:#3fb950}
+.badge-neg{background:#3d1a1a;color:#f85149}
+.badge-neu{background:#1a1f2e;color:#58a6ff}
+.badge-mix{background:#2e2a1a;color:#d29922}
+/* Buttons */
+.btn-sm{padding:5px 12px;border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:5px;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
+.btn-sm:hover{border-color:var(--blue);color:var(--blue)}
+.btn-sm.danger:hover{border-color:var(--red);color:var(--red)}
+.btn-sm.primary{background:var(--blue);color:#000;border-color:var(--blue)}
+.btn-sm.primary:hover{opacity:.85}
+/* Add topic form */
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:24px;margin-bottom:28px}
+.form-card h3{font-size:14px;font-weight:600;margin-bottom:18px;font-family:'Space Grotesk',sans-serif}
+.form-row{display:flex;gap:12px;flex-wrap:wrap}
+.form-field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:200px}
+.form-field label{font-size:11px;color:var(--text3);font-family:'IBM Plex Sans',sans-serif}
+.form-field input{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:6px;font-size:13px;font-family:'Inter',sans-serif;outline:none}
+.form-field input:focus{border-color:var(--blue)}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px}
+.loading-inline{color:var(--text3);font-size:13px;font-family:'IBM Plex Sans',sans-serif}
+.alert{padding:12px 16px;border-radius:6px;font-size:13px;margin-bottom:16px;font-family:'IBM Plex Sans',sans-serif}
+.alert-ok{background:#1a2e1a;border:1px solid #2d5a2d;color:#3fb950}
+.alert-err{background:#3d1a1a;border:1px solid #7a2e2e;color:#f85149}
+/* Clusters view */
+.cluster-row{display:flex;flex-direction:column;gap:8px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.cluster-row:last-child{border-bottom:none}
+.cluster-row:hover{background:var(--surface2)}
+.cluster-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+.cluster-desc{font-size:12px;color:var(--text3);line-height:1.6;margin-top:4px}
+.cluster-solution{font-size:12px;color:var(--green);margin-top:4px}
+.heat-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-family:'JetBrains Mono',monospace;padding:2px 8px;border-radius:4px;background:var(--surface2)}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="login-view">
+  <div class="login-box">
+    <h1>⬡ Radar Admin</h1>
+    <p>Radar by mentor.work — control panel</p>
+    <div class="form-group">
+      <label>Admin Key</label>
+      <input type="password" id="login-key" placeholder="Enter admin key..." onkeydown="if(event.key==='Enter')doLogin()"/>
+    </div>
+    <div id="login-err" style="color:var(--red);font-size:12px;margin-bottom:12px;display:none;font-family:'IBM Plex Sans',sans-serif">Invalid key</div>
+    <button class="btn-full" onclick="doLogin()">Sign In →</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app-view" style="display:none">
+  <div class="topbar">
+    <div class="logo"><span class="dot"></span>Radar</div>
+    <span class="topbar-title">Admin — mentor.work</span>
+    <div class="topbar-right">
+      <span id="queue-status" style="font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace"></span>
+      <a href="https://radar.mentor.work" target="_blank" class="btn-sm">↗ Public</a>
+    </div>
+  </div>
+  <div class="content">
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Navigation</div>
+        <div class="nav-item active" onclick="navigate('dashboard')" id="nav-dashboard"><span class="icon">⬡</span>Dashboard</div>
+        <div class="nav-item" onclick="navigate('topics')" id="nav-topics"><span class="icon">◎</span>Topics</div>
+        <div class="nav-item" onclick="navigate('clusters')" id="nav-clusters"><span class="icon">◈</span>Clusters</div>
+        <div class="nav-item" onclick="navigate('threads')" id="nav-threads"><span class="icon">≡</span>Threads</div>
+      </div>
+    </div>
+    <div class="main" id="main-content"></div>
+  </div>
+</div>
+
+<script>
+let adminKey = '';
+let allTopics = [];
+let currentNav = 'dashboard';
+
+async function api(path, opts={}) {
+  const r = await fetch(path, { headers: { 'x-admin-key': adminKey, 'Content-Type': 'application/json' }, ...opts });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+async function doLogin() {
+  const key = document.getElementById('login-key').value.trim();
+  if (!key) return;
+  try {
+    adminKey = key;
+    await api('/api/admin/stats');
+    document.getElementById('login-view').style.display = 'none';
+    document.getElementById('app-view').style.display = 'flex';
+    localStorage.setItem('radar_admin_key', key);
+    navigate('dashboard');
+    setInterval(refreshQueue, 10000);
+  } catch {
+    document.getElementById('login-err').style.display = 'block';
+    adminKey = '';
+  }
+}
+
+function navigate(page) {
+  currentNav = page;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('nav-' + page)?.classList.add('active');
+  const fn = { dashboard: renderDashboard, topics: renderTopics, clusters: renderClusters, threads: renderThreads };
+  (fn[page] || renderDashboard)();
+}
+
+async function refreshQueue() {
+  try {
+    const s = await api('/api/admin/stats');
+    document.getElementById('queue-status').textContent = `Q: ${s.queue_active}A ${s.queue_waiting}W`;
+  } catch {}
+}
+
+async function renderDashboard() {
+  const main = document.getElementById('main-content');
+  main.innerHTML = '<div class="page-title">Dashboard</div><div class="page-sub">Overview of Radar activity</div><div style="color:var(--text3);font-size:13px">Loading...</div>';
+  try {
+    const [stats, topics] = await Promise.all([api('/api/admin/stats'), api('/api/admin/topics')]);
+    allTopics = topics;
+    main.innerHTML = `
+      <div class="page-title">Dashboard</div>
+      <div class="page-sub">Radar — AI Reddit Discussion Tracker</div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-val">${stats.topics}</div><div class="stat-label">Active Topics</div></div>
+        <div class="stat-card"><div class="stat-val">${stats.threads}</div><div class="stat-label">Threads</div></div>
+        <div class="stat-card"><div class="stat-val">${stats.embedded}</div><div class="stat-label">Embedded</div></div>
+        <div class="stat-card"><div class="stat-val">${stats.clusters}</div><div class="stat-label">Clusters</div></div>
+        <div class="stat-card"><div class="stat-val">${stats.events}</div><div class="stat-label">Events</div></div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-head"><h3>Recent Topics</h3><button class="btn-sm primary" onclick="navigate('topics')">Manage →</button></div>
+        <table>
+          <thead><tr><th>Query</th><th>Threads</th><th>Status</th><th>Last Crawl</th><th></th></tr></thead>
+          <tbody>
+            ${topics.slice(0,10).map(t => `
+              <tr>
+                <td><strong>${esc(t.query)}</strong><br><span class="mono" style="color:var(--text3)">${esc((t.subreddits||[]).join(', '))}</span></td>
+                <td>${t.thread_count||0}</td>
+                <td><span class="badge badge-${t.active?'active':'inactive'}">${t.active?'active':'paused'}</span></td>
+                <td style="color:var(--text3)">${t.last_crawled ? timeAgo(t.last_crawled) + ' ago' : '—'}</td>
+                <td><button class="btn-sm" onclick="triggerCrawl(${t.id})">Crawl now</button></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  } catch(e) { main.innerHTML += `<div class="alert alert-err">Error: ${esc(e.message)}</div>`; }
+}
+
+async function renderTopics() {
+  const main = document.getElementById('main-content');
+  main.innerHTML = '<div class="page-title">Topics</div><div class="page-sub">Manage tracked Reddit topics</div>';
+
+  main.innerHTML += `
+    <div class="form-card">
+      <h3>Add New Topic</h3>
+      <div id="topic-alert"></div>
+      <div class="form-row">
+        <div class="form-field" style="flex:2">
+          <label>Query / Keyword</label>
+          <input type="text" id="new-query" placeholder="e.g. Cursor auth issue, OpenAI rate limit..." maxlength="120"/>
+        </div>
+        <div class="form-field">
+          <label>Subreddits (comma-sep, blank = all)</label>
+          <input type="text" id="new-subs" placeholder="OpenAI, LocalLLaMA, SaaS"/>
+        </div>
+        <div class="form-field" style="flex:0;justify-content:flex-end;padding-top:22px">
+          <button class="btn-sm primary" onclick="addTopic()" style="padding:9px 20px">Add & Crawl</button>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <div class="table-head"><h3>All Topics</h3></div>
+      <div id="topics-table-body"><div style="padding:20px;color:var(--text3);font-size:13px">Loading...</div></div>
+    </div>`;
+
+  try {
+    const topics = await api('/api/admin/topics');
+    allTopics = topics;
+    renderTopicTable(topics);
+  } catch(e) { document.getElementById('topics-table-body').innerHTML = `<div style="padding:20px;color:var(--red)">${esc(e.message)}</div>`; }
+}
+
+function renderTopicTable(topics) {
+  if (!topics.length) { document.getElementById('topics-table-body').innerHTML = '<div style="padding:20px;color:var(--text3);font-size:13px">No topics yet.</div>'; return; }
+  document.getElementById('topics-table-body').innerHTML = `
+    <table>
+      <thead><tr><th>Query</th><th>Subreddits</th><th>Threads</th><th>Status</th><th>Last Crawl</th><th>Actions</th></tr></thead>
+      <tbody>
+        ${topics.map(t => `
+          <tr>
+            <td><strong>${esc(t.query)}</strong><br><span class="mono" style="color:var(--text3);font-size:11px">${esc(t.slug)}</span></td>
+            <td style="color:var(--text3)">${esc((t.subreddits||['all']).join(', '))}</td>
+            <td>${t.thread_count||0}</td>
+            <td><span class="badge badge-${t.active?'active':'inactive'}">${t.active?'active':'paused'}</span></td>
+            <td style="color:var(--text3)">${t.last_crawled ? timeAgo(t.last_crawled) + ' ago' : '—'}</td>
+            <td style="display:flex;gap:6px">
+              <button class="btn-sm" onclick="triggerCrawl(${t.id})">Crawl</button>
+              <button class="btn-sm danger" onclick="deleteTopic(${t.id})">Remove</button>
+            </td>
+          </tr>`).join('')}
+      </tbody>
+    </table>`;
+}
+
+async function addTopic() {
+  const query = document.getElementById('new-query').value.trim();
+  if (!query) return;
+  const subStr = document.getElementById('new-subs').value.trim();
+  const subreddits = subStr ? subStr.split(',').map(s => s.trim()).filter(Boolean) : ['all'];
+  const alert = document.getElementById('topic-alert');
+  alert.innerHTML = '<div class="alert alert-ok">Adding topic and starting crawl...</div>';
+  try {
+    await api('/api/admin/topics', { method: 'POST', body: JSON.stringify({ query, subreddits }) });
+    alert.innerHTML = '<div class="alert alert-ok">✓ Topic added! Crawl in progress...</div>';
+    document.getElementById('new-query').value = '';
+    document.getElementById('new-subs').value = '';
+    const topics = await api('/api/admin/topics');
+    renderTopicTable(topics);
+  } catch(e) {
+    alert.innerHTML = `<div class="alert alert-err">Error: ${esc(e.message)}</div>`;
+  }
+}
+
+async function triggerCrawl(id) {
+  try {
+    await api('/api/admin/topics/' + id + '/crawl', { method: 'POST' });
+    alert('Crawl queued!');
+  } catch(e) { alert('Error: ' + e.message); }
+}
+
+async function deleteTopic(id) {
+  if (!confirm('Remove this topic?')) return;
+  try {
+    await api('/api/admin/topics/' + id, { method: 'DELETE' });
+    navigate('topics');
+  } catch(e) { alert('Error: ' + e.message); }
+}
+
+async function renderClusters() {
+  const main = document.getElementById('main-content');
+  main.innerHTML = '<div class="page-title">Clusters</div><div class="page-sub">AI-grouped discussion clusters</div><div style="color:var(--text3);font-size:13px">Loading...</div>';
+  try {
+    const topics = await api('/api/admin/topics');
+    let html = '';
+    for (const t of topics.filter(t => t.active)) {
+      const { clusters } = await api('/api/topics/' + t.id);
+      if (!clusters.length) continue;
+      html += `
+        <div class="table-wrap" style="margin-bottom:24px">
+          <div class="table-head"><h3>${esc(t.query)}</h3><span style="font-size:12px;color:var(--text3);font-family:'IBM Plex Sans',sans-serif">${clusters.length} clusters</span></div>
+          ${clusters.map(c => `
+            <div class="cluster-row">
+              <div class="cluster-title">
+                <span class="heat-pill">🔥 ${(c.heat_score||0).toFixed(1)}</span>
+                ${esc(c.label || 'Cluster')}
+                <span class="badge badge-${c.sentiment||'neu'}">${c.sentiment||'neutral'}</span>
+                <span class="badge" style="background:var(--surface2);color:var(--text3)">${c.status||'open'}</span>
+                <span class="badge" style="background:var(--surface2);color:var(--text3)">${c.thread_count||0} threads</span>
+              </div>
+              ${c.summary ? `<div class="cluster-desc">${esc(c.summary)}</div>` : ''}
+              ${c.solution ? `<div class="cluster-solution">✓ ${esc(c.solution)}</div>` : ''}
+            </div>`).join('')}
+        </div>`;
+    }
+    main.innerHTML = '<div class="page-title">Clusters</div><div class="page-sub">AI-grouped discussion clusters</div>' + (html || '<div style="color:var(--text3);padding:40px;text-align:center">No clusters yet. Add topics and run crawls.</div>');
+  } catch(e) { main.innerHTML += `<div class="alert alert-err">Error: ${esc(e.message)}</div>`; }
+}
+
+async function renderThreads() {
+  const main = document.getElementById('main-content');
+  main.innerHTML = '<div class="page-title">Threads</div><div class="page-sub">All crawled Reddit threads</div>';
+  if (!allTopics.length) { const topics = await api('/api/admin/topics'); allTopics = topics; }
+  const activeTopics = allTopics.filter(t => t.active);
+  if (!activeTopics.length) { main.innerHTML += '<div style="color:var(--text3);padding:40px;text-align:center">No topics.</div>'; return; }
+
+  const sel = `<select id="thread-topic-sel" onchange="loadTopicThreads()" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:6px;font-size:13px;font-family:'Inter',sans-serif;margin-bottom:20px">
+    ${activeTopics.map(t => `<option value="${t.id}">${esc(t.query)}</option>`).join('')}
+  </select>`;
+  main.innerHTML += sel + '<div id="threads-body"><div style="color:var(--text3);font-size:13px">Loading...</div></div>';
+  loadTopicThreads();
+}
+
+async function loadTopicThreads() {
+  const id = document.getElementById('thread-topic-sel')?.value;
+  if (!id) return;
+  document.getElementById('threads-body').innerHTML = '<div style="color:var(--text3);font-size:13px">Loading...</div>';
+  try {
+    const threads = await api('/api/admin/topics/' + id + '/threads');
+    if (!threads.length) { document.getElementById('threads-body').innerHTML = '<div style="color:var(--text3);padding:40px;text-align:center">No threads yet.</div>'; return; }
+    document.getElementById('threads-body').innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Title</th><th>Subreddit</th><th>Score</th><th>Comments</th><th>Cluster</th><th>Link</th></tr></thead>
+          <tbody>
+            ${threads.map(t => `
+              <tr>
+                <td style="max-width:320px">${esc(t.title)}</td>
+                <td><span class="mono">r/${esc(t.subreddit)}</span></td>
+                <td>${t.score}</td>
+                <td>${t.num_comments}</td>
+                <td style="color:var(--text3);font-size:12px">${esc(t.cluster_label||'—')}</td>
+                <td><a href="${esc(t.permalink)}" target="_blank" style="color:var(--blue);font-size:12px;text-decoration:none">↗</a></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  } catch(e) { document.getElementById('threads-body').innerHTML = `<div style="color:var(--red)">Error: ${esc(e.message)}</div>`; }
+}
+
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function timeAgo(dateStr) {
+  const d = new Date(dateStr), now = new Date();
+  const s = Math.floor((now - d) / 1000);
+  if (s < 60) return s + 's';
+  if (s < 3600) return Math.floor(s/60) + 'm';
+  if (s < 86400) return Math.floor(s/3600) + 'h';
+  return Math.floor(s/86400) + 'd';
+}
+
+// Auto-login from localStorage
+const saved = localStorage.getItem('radar_admin_key');
+if (saved) { document.getElementById('login-key').value = saved; doLogin(); }
+</script>
+</body>
+</html>
